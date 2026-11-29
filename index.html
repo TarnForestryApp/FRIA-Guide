@@ -228,7 +228,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Culvert status in the field.** Choose one of four:"
+"x": "**Culvert status in the field.** Undetermined is the default. Choose another code only where it applies:"
 },
 {
 "t": "li",
@@ -242,17 +242,12 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "li",
-"x": "**Undetermined:** a fish stream pipe that is not fish passable but is not imminent risk. Undetermined pipes must be prioritized for improvement; the FRIA guidance sets no deadline.",
-"num": false
-},
-{
-"t": "li",
-"x": "**Unknown:** the pipe looks good, and the only open question is the 50-year flow. This is the app default.",
+"x": "**Undetermined:** the default for every stream pipe. The 50-year flow is calculated in GIS at the office, so a pipe stays Undetermined unless CIRF or CMRPR applies. That includes a fish stream pipe that is not fish passable but is not imminent risk. Undetermined pipes must be prioritized for improvement; the FRIA guidance sets no deadline.",
 "num": false
 },
 {
 "t": "p",
-"x": "The office runs the 50-year calculation and changes Unknown to fully functioning (FFC-F or FFC-N) or to Undetermined. Failing the 50-year flow does not by itself make a pipe imminent risk: a pipe whose only problem is the 50-year flow is Undetermined, prioritized, and can be fixed any time before 2044."
+"x": "The office runs the 50-year calculation in GIS and changes Undetermined to fully functioning (FFC-F or FFC-N) where the pipe passes. Failing the 50-year flow does not by itself make a pipe imminent risk: a pipe whose only problem is the 50-year flow stays Undetermined, prioritized, and can be fixed any time before 2044."
 },
 {
 "t": "h2",
@@ -384,7 +379,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Embedment measurement.** On every fish stream culvert, measure the distance from the top of the culvert down to the substrate inside it, at the inlet and at the outlet, and record both in the notes. The buried-depth fields give the percent band; the measurement gives the engineer the exact figure for the flow calculation."
+"x": "**Open measurement.** On every stream crossing, fish and non-fish, measure with a tape from the top of the pipe down to the top of the sediment inside it, at the inlet only. Record it in Notes in whole inches, written as Open 28\". The engineer uses it for the flow calculation; on fish streams the buried-depth fields still give the percent band."
 },
 {
 "t": "p",
@@ -430,11 +425,6 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "li",
-"x": "On the uphill side(s) of the pipe, there are sediment traps or settling ponds in the ditchline.",
-"num": false
-},
-{
-"t": "li",
 "x": "For deep fills, the slope distance between the ditch and the actual stream channel is greater than 30 ft. However, if there is visible scour from the ditchline to the stream, no matter the distance, the pipe is connected.",
 "num": false
 },
@@ -451,6 +441,10 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 {
 "t": "p",
 "x": "If the pipe is in a sag and one side of the sag is disconnected but the other is not, the pipe is connected. See Appendix D for the twelve cases worked through."
+},
+{
+"t": "std",
+"x": "**When in doubt, call it connected.** Settling holes and sediment traps in the ditchline fill in, so they do not make a pipe disconnected, however much work the contractor has put into them. Connection is a pipe call only: a connected pipe does not fail the road. See Section 6.3."
 },
 {
 "t": "p",
@@ -531,8 +525,14 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 ],
 [
 "Buried depth, inlet and outlet",
-"Complete, plus measured depth in notes",
+"Complete",
 "Not collected",
+"Does not apply"
+],
+[
+"Open measurement at inlet, in Notes",
+"Complete, whole inches",
+"Complete, whole inches",
 "Does not apply"
 ],
 [
@@ -560,6 +560,12 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 "NA"
 ],
 [
+"Marking stake",
+"Place one",
+"Place one",
+"Place one"
+],
+[
 "Material, condition, diameter, length, percent open, inlet/outlet condition, fill height, downspout, stream channel erosion, maintenance need, comments",
 "Complete",
 "Complete",
@@ -570,6 +576,14 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 {
 "t": "p",
 "x": "See Appendix B for how to tell the two apart on the ground."
+},
+{
+"t": "std",
+"x": "**Marking stakes.** Every pipe gets a stake, stream culverts and cross drains alike. Use a blue plastic or fiberglass post, set in the ditch touching the pipe, directly on the uphill side of the inlet. Drive it with a rubber dead blow mallet. Nothing is written on the stake and nothing about it is recorded in the app."
+},
+{
+"t": "p",
+"x": "See Appendix H for where the stake goes."
 },
 {
 "t": "std",
@@ -830,11 +844,11 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Removed** **crossings are what make a road vacated. Do not run the test backwards.** An old road line crossing a stream on the map tells you nothing about whether the crossing is still there. Unless the office confirms a vacating notification on file, treat the road as inactive or abandoned and treat its crossings as unknown."
+"x": "**Removed** **crossings are what make a road vacated. Do not run the test backwards.** An old road line crossing a stream on the map tells you nothing about whether the crossing is still there. Unless the office confirms a vacating notification on file, treat the road as inactive or abandoned and code its crossings Undetermined."
 },
 {
 "t": "std",
-"x": "Where you cannot reach a crossing, leave the culvert status as Unknown with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix. Undetermined is reserved for the cases in Section 2. Never record a crossing as removed unless you saw that it was. Trees growing in the prism mean the road is abandoned, not that its culverts were pulled."
+"x": "Where you cannot reach a crossing, leave the culvert status as Undetermined with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix. Never record a crossing as removed unless you saw that it was. Trees growing in the prism mean the road is abandoned, not that its culverts were pulled."
 },
 {
 "t": "h2",
@@ -876,7 +890,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "Issues with stream pipes on the road, including hydrologic connection issues, **have no bearing on whether the road meets FPR.** A road can meet FPR and have bad pipes on it; the pipes are tracked separately in FRIA. The one exception is above: a pirated stream or spring is a road issue."
+"x": "**Pipes and roads are judged separately.** Failing one does not fail the other. A pipe that fails, including one that is hydrologically connected, does not fail the road, and a road that does not meet FPR does not fail the pipes on it. A road can meet FPR with bad pipes on it, and a road can fail with every pipe passing. The one exception is above: a pirated stream or spring is a road issue."
 },
 {
 "t": "p",
@@ -905,6 +919,10 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 {
 "t": "std",
 "x": "**Limited Inventory.** Roads and structures marked Limited Inventory are not Manulife's responsibility: neighboring ownerships, and BLM controlled roads around Roseburg. Do not inventory them. Record a Limited Inventory pipe only if it has a significant issue that threatens a road we use."
+},
+{
+"t": "std",
+"x": "**BLM checkerboard roads.** Where BLM land is checkerboarded with Manulife ownership, roads in the purple off-property symbology are BLM's to own and maintain and are not surveyed: no culverts or streams are recorded on them. Drive them to look for catastrophic failures, and record any you find in the Road Attribute table."
 },
 {
 "t": "std",
@@ -1180,7 +1198,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 ],
 [
 "Undetermined",
-"A reportable culvert status for a crossing that could not be assessed. Keeps it on the work matrix."
+"The default field culvert status, pending the office 50-year flow check. Also used for a crossing that could not be assessed. Keeps it on the work matrix."
 ],
 [
 "Vacated road",
@@ -1230,7 +1248,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "p",
-"x": "The five percent open bands, and the same sediment line read as a depth for embedment. See Sections 4 and 4.1."
+"x": "The five percent open bands, and the same sediment line read as a depth for embedment. The open measurement in Notes is a tape from the top of the pipe to the top of the sediment, at the inlet. See Sections 4 and 4.1."
 },
 {
 "t": "img",
@@ -1311,9 +1329,21 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 {
 "t": "img",
 "src": "image18.png"
+},
+{
+"t": "h1",
+"x": "Appendix H. Marking stakes"
+},
+{
+"t": "p",
+"x": "Where the stake goes at every pipe, how it is driven, and the spots to avoid. See Section 4.1."
+},
+{
+"t": "img",
+"src": "image19.png"
 }
 ]</script>
-<script>window.GUIDE_DATE="November 3, 2026";</script>
+<script>window.GUIDE_DATE="November 29, 2026";</script>
 <script>// Decision walkthroughs. Wording follows the FRIA Field Guide. refs = section number prefixes.
 const IMMINENT = [
   'Actively diverting the stream or ditchline runoff.',
@@ -1325,7 +1355,6 @@ const IMMINENT = [
 const DISCONNECT = [
   'A cross drain, another stream culvert, or both sides of the road ditched out within 300 ft.',
   'A natural drainage break, such as a crest, within 300 ft.',
-  'Sediment traps or settling ponds in the ditchline.',
   'Deep fill: slope distance from the ditch to the actual stream channel is greater than 30 ft.',
   'Dirt road: a functional waterbar within 50 ft. If there is a ditch, the waterbar must be keyed into it.',
   'The road is undrivable and well vegetated with grass or brush.'
@@ -1341,7 +1370,7 @@ const FPR = [
 
 const TREES = {
   status: {
-    title: 'Culvert status', blurb: 'CIRF, CMRPR, Undetermined or Unknown', start: 'xd',
+    title: 'Culvert status', blurb: 'Undetermined by default, CIRF or CMRPR', start: 'xd',
     nodes: {
       xd: { q: 'Is it a cross drain?', help: 'A relief culvert with no stream channel at the road. Look for a channel on the ground; do not rely on the stream layer.',
         opts: [['Yes, cross drain', 'r_na'], ['No, there is a stream channel', 'reach'], ['Not sure', '@cross']] },
@@ -1355,20 +1384,20 @@ const TREES = {
         help: 'Any outlet drop, a narrow inlet, or no continuous substrate is a barrier.',
         opts: [['Passable', 'minor'], ['Not passable', 'r_und'], ['Not 100% sure', 'minor', 'Code Fish_Passage as needs review.']] },
       minor: { q: 'Does it have minor issues?', list: ['Partially plugged.', 'Minor or historic erosion at the outlet.'],
-        opts: [['Yes', 'r_cmrpr'], ['No, it looks good', 'r_unknown']] },
+        opts: [['Yes', 'r_cmrpr'], ['No, it looks good', 'r_default']] },
       r_na: { tone: 'blue', code: 'NA', text: 'Cross drains are not in a stream channel. Culvert status and hydrologic connectivity do not apply. Complete material, condition, size, percent open and the rest as normal.', refs: ['4.1'] },
-      r_noreach: { tone: 'blue', code: 'Unknown', text: 'Leave the culvert status as Unknown with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix.', bullets: ['Never record a crossing as removed unless you saw that it was.', 'Undetermined is not used for this.'], refs: ['6.2'] },
+      r_noreach: { tone: 'blue', code: 'Undetermined', text: 'Leave the culvert status as Undetermined with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix.', bullets: ['Never record a crossing as removed unless you saw that it was.'], refs: ['6.2'] },
       r_cirf: { tone: 'red', code: 'CIRF', text: 'Imminent risk of failure. A CIRF pipe must be replaced within 2 years.', bullets: ['Use the comments to say which condition you saw.'], refs: ['2.'] },
       r_und: { tone: 'amber', code: 'Undetermined', text: 'Not fish passable, but not imminent risk. Undetermined pipes must be prioritized for improvement. The FRIA guidance sets no deadline.', refs: ['2.', '4.2'] },
       r_cmrpr: { tone: 'amber', code: 'CMRPR', text: 'Minimal risk to public resources: minor issues, but none of the imminent risk conditions.', refs: ['2.'] },
-      r_unknown: { tone: 'ok', code: 'Unknown', text: 'The pipe looks good and the only open question is the 50-year flow. Unknown is the default. The office runs the 50-year calculation and changes it to fully functioning (FFC-F or FFC-N) or Undetermined.', bullets: ['Field crews do not make an FFC call.', 'Failing the 50-year flow alone does not make a pipe CIRF.'], refs: ['2.'] }
+      r_default: { tone: 'ok', code: 'Undetermined', text: 'The pipe looks good and the only open question is the 50-year flow. Undetermined is the default. The office runs the 50-year calculation in GIS and changes it to fully functioning (FFC-F or FFC-N) where the pipe passes.', bullets: ['Field crews do not make an FFC call.', 'Failing the 50-year flow alone does not make a pipe CIRF.'], refs: ['2.'] }
     }
   },
   fpr: {
     title: 'Does the road meet FPR?', blurb: 'FPA_Class for a road segment', start: 'list',
     nodes: {
       list: { q: 'At any point on the segment, is any one of these true?', list: FPR,
-        help: 'Pipe problems, including hydrologic connection, do not count. They are tracked on the culvert.',
+        help: 'Pipes and roads are judged separately. Pipe problems, including hydrologic connection, do not count. They are tracked on the culvert.',
         opts: [['Yes, at least one', 'r_fail'], ['None of these', 'r_pass']] },
       r_fail: { tone: 'red', code: 'Does not meet FPR', text: 'Code the whole segment, even if the problem is on 10% of its length.', bullets: ['Drop a Road Notes point exactly where the problem is.', 'Cracking or slumping also makes Cut_Fillslope_Stability unstable.', 'Rilling, ruts or ponding make Surface_Stability unstable.'], refs: ['6.3', '6.4'] },
       r_pass: { tone: 'ok', code: 'Meets FPR', text: 'None of the failing conditions are present.', bullets: ['A blocked ditch with no erosion does not fail the road. Record it under Ditch_Presence with a maintenance note.', 'No ditch, but outsloped and in good condition: meets FPR.', 'Potholes alone do not fail a road.'], refs: ['6.3'] }
@@ -1400,14 +1429,14 @@ const TREES = {
         opts: [['Yes', 'r_conn'], ['No', 'sag']] },
       sag: { q: 'Is the pipe in a sag?', help: 'The road drains to the pipe from both sides.',
         opts: [['Yes, a sag', 'side1'], ['No, one uphill side', 'one']] },
-      one: { q: 'On the uphill side of the pipe, is any one of these true?', list: DISCONNECT,
+      one: { q: 'On the uphill side of the pipe, is any one of these true?', list: DISCONNECT, help: 'Sediment traps and settling holes do not count. When in doubt, call it connected.',
         opts: [['Yes, at least one', 'r_disc'], ['None of these', 'r_conn']] },
       side1: { q: 'First side of the sag: is any one of these true?', list: DISCONNECT,
         opts: [['Yes, at least one', 'side2'], ['None of these', 'r_conn_sag']] },
       side2: { q: 'Other side of the sag: is any one of these true?', list: DISCONNECT,
         opts: [['Yes, at least one', 'r_disc'], ['None of these', 'r_conn_sag']] },
       r_na: { tone: 'blue', code: 'NA', text: 'Hydrologic connectivity does not apply to cross drains.', refs: ['4.1'] },
-      r_conn: { tone: 'red', code: 'Connected', text: 'The road prism routes water to the stream at this crossing.', refs: ['4.'] },
+      r_conn: { tone: 'red', code: 'Connected', text: 'The road prism routes water to the stream at this crossing.', bullets: ['When in doubt, call it connected.', 'Settling holes and sediment traps fill in. They do not disconnect a pipe.', 'Connection is a pipe call only. It does not fail the road.'], refs: ['4.'] },
       r_conn_sag: { tone: 'red', code: 'Connected', text: 'In a sag, both sides must be disconnected. One side disconnected and the other not means the pipe is connected.', refs: ['4.'] },
       r_disc: { tone: 'ok', code: 'Disconnected', text: 'Any one disconnection condition is enough on each uphill side.', refs: ['4.'] }
     }
@@ -1496,6 +1525,9 @@ const GROUPS = [
   ['fiftyyear','peak','flow'],
   ['status','cirf','cmrpr','ffc','undetermined','unknown','imminent','minimal'],
   ['downspout','flume','extension'],
+  ['stake','stakes','post','mallet','marker','marking'],
+  ['blm','checkerboard','purple','offproperty'],
+  ['open','tape','measure','measurement','inches'],
   ['spring','seep','groundwater'],
   ['outslope','outsloped','inslope'],
   ['puncheon','removed','other'],
@@ -1689,7 +1721,7 @@ function walkBack() {
 function showCard() {
   setTab('card');
   const t41 = (SECS.find(s => s.title.startsWith('4.1')) || { blocks: [] }).blocks.find(b => b.t === 'table');
-  const req = CHUNKS.filter(c => /Culvert status in the field|Stream class at the crossing|Fish streams only|Embedment measurement|Pre-filled attributes|Limited Inventory|Leave as defaulted/.test(c.text));
+  const req = CHUNKS.filter(c => /Culvert status in the field|Stream class at the crossing|Fish streams only|Open measurement|Marking stakes|Pre-filled attributes|Limited Inventory|BLM checkerboard|Leave as defaulted/.test(c.text));
   view.innerHTML = `<section class="sec"><p class="eyebrow">Field card</p><h1>What to fill in at a crossing</h1></section>
     ${t41 ? tableHTML(t41.rows) : ''}
     <section class="sec"><h2>Quick rules</h2>${req.map(c => renderBlocks(c.blocks)).join('')}</section>${foot()}`;
