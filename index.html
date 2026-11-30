@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--green);color:var(--green-ink);box-shadow:0 1px 0 rgba(0,0,0,.15)}
 header.top .wrap{padding-block:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand img{width:30px;height:48px;object-fit:contain;border-radius:3px;background:#F4EFE2}
+.brand img{width:30px;height:48px;object-fit:contain}
 .brand>div{min-width:0;flex:1}
 .brand b{font-size:17px;letter-spacing:.01em;display:block}
 .brand small{display:block;font-size:11px;opacity:.85;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -134,7 +134,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <header class="top"><div class="wrap">
-  <div class="brand"><img src="img/logo.jpg" alt=""><div><small>Tarn Forestry · Field guide 2 of 3</small><b>FRIA Field Guide</b></div><span class="status" id="status">Online</span></div>
+  <div class="brand"><img src="img/logo.svg" alt=""><div><small>Tarn Forestry · Field guide 2 of 3</small><b>FRIA Field Guide</b></div><span class="status" id="status">Online</span></div>
   <form class="search" id="search" role="search"><input id="q" type="search" placeholder="Ask: blocked ditch, can't reach pipe…" autocomplete="off" enterkeyhint="search" aria-label="Search the guide"><button type="submit">Ask</button></form>
 </div></header>
 <main><div class="wrap" id="view"></div></main>
@@ -228,7 +228,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Culvert status in the field.** Undetermined is the default. Choose another code only where it applies:"
+"x": "**Culvert status in the field.** Unknown is the default. Choose another code only where it applies:"
 },
 {
 "t": "li",
@@ -242,12 +242,17 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "li",
-"x": "**Undetermined:** the default for every stream pipe. The 50-year flow is calculated in GIS at the office, so a pipe stays Undetermined unless CIRF or CMRPR applies. That includes a fish stream pipe that is not fish passable but is not imminent risk. Undetermined pipes must be prioritized for improvement; the FRIA guidance sets no deadline.",
+"x": "**Undetermined:** the pipe meets every requirement other than flow and fish passage. Undetermined pipes must be prioritized for improvement; the FRIA guidance sets no deadline.",
+"num": false
+},
+{
+"t": "li",
+"x": "**Unknown:** the default for every stream pipe. Office review codes the actual status once the flow calculations have been run. Also use it for a crossing that could not be assessed, with a comment saying why (Section 6.2).",
 "num": false
 },
 {
 "t": "p",
-"x": "The office runs the 50-year calculation in GIS and changes Undetermined to fully functioning (FFC-F or FFC-N) where the pipe passes. Failing the 50-year flow does not by itself make a pipe imminent risk: a pipe whose only problem is the 50-year flow stays Undetermined, prioritized, and can be fixed any time before 2044."
+"x": "The office runs the 50-year flow calculations in GIS and codes each Unknown pipe to its actual status: FFC-F, FFC-N or Undetermined. Failing the 50-year flow does not by itself make a pipe imminent risk: a pipe whose only problem is the 50-year flow is Undetermined, prioritized, and can be fixed any time before 2044."
 },
 {
 "t": "h2",
@@ -379,7 +384,11 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Open measurement.** On every stream crossing, fish and non-fish, measure with a tape from the top of the pipe down to the top of the sediment inside it, at the inlet only. Record it in Notes in whole inches, written as Open 28\". The engineer uses it for the flow calculation; on fish streams the buried-depth fields still give the percent band."
+"x": "**Embedment measurement.** On every fish stream culvert, measure the distance from the top of the culvert down to the substrate inside it, at the inlet and at the outlet, and record both in the notes. The buried-depth fields give the percent band; the measurement gives the engineer the exact figure for the flow calculation."
+},
+{
+"t": "std",
+"x": "**Open measurement.** On every fish stream culvert, and on a non-fish culvert only where there is sediment in the pipe, measure with a tape from the top of the pipe down to the top of the sediment, at the inlet. Record it in Notes in whole inches, written as Open 28\". This is in addition to the embedment measurement."
 },
 {
 "t": "p",
@@ -525,14 +534,14 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 ],
 [
 "Buried depth, inlet and outlet",
-"Complete",
+"Complete, plus measured depth in notes",
 "Not collected",
 "Does not apply"
 ],
 [
 "Open measurement at inlet, in Notes",
 "Complete, whole inches",
-"Complete, whole inches",
+"Only if sediment in pipe",
 "Does not apply"
 ],
 [
@@ -844,11 +853,11 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 },
 {
 "t": "std",
-"x": "**Removed** **crossings are what make a road vacated. Do not run the test backwards.** An old road line crossing a stream on the map tells you nothing about whether the crossing is still there. Unless the office confirms a vacating notification on file, treat the road as inactive or abandoned and code its crossings Undetermined."
+"x": "**Removed** **crossings are what make a road vacated. Do not run the test backwards.** An old road line crossing a stream on the map tells you nothing about whether the crossing is still there. Unless the office confirms a vacating notification on file, treat the road as inactive or abandoned and treat its crossings as unknown."
 },
 {
 "t": "std",
-"x": "Where you cannot reach a crossing, leave the culvert status as Undetermined with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix. Never record a crossing as removed unless you saw that it was. Trees growing in the prism mean the road is abandoned, not that its culverts were pulled."
+"x": "Where you cannot reach a crossing, leave the culvert status as Unknown with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix. Undetermined is reserved for the cases in Section 2. Never record a crossing as removed unless you saw that it was. Trees growing in the prism mean the road is abandoned, not that its culverts were pulled."
 },
 {
 "t": "h2",
@@ -1198,7 +1207,7 @@ footer.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);p
 ],
 [
 "Undetermined",
-"The default field culvert status, pending the office 50-year flow check. Also used for a crossing that could not be assessed. Keeps it on the work matrix."
+"A pipe that meets every requirement other than flow and fish passage. Must be prioritized for improvement; keeps it on the work matrix."
 ],
 [
 "Vacated road",
@@ -1370,7 +1379,7 @@ const FPR = [
 
 const TREES = {
   status: {
-    title: 'Culvert status', blurb: 'Undetermined by default, CIRF or CMRPR', start: 'xd',
+    title: 'Culvert status', blurb: 'CIRF, CMRPR, Undetermined or Unknown', start: 'xd',
     nodes: {
       xd: { q: 'Is it a cross drain?', help: 'A relief culvert with no stream channel at the road. Look for a channel on the ground; do not rely on the stream layer.',
         opts: [['Yes, cross drain', 'r_na'], ['No, there is a stream channel', 'reach'], ['Not sure', '@cross']] },
@@ -1384,13 +1393,13 @@ const TREES = {
         help: 'Any outlet drop, a narrow inlet, or no continuous substrate is a barrier.',
         opts: [['Passable', 'minor'], ['Not passable', 'r_und'], ['Not 100% sure', 'minor', 'Code Fish_Passage as needs review.']] },
       minor: { q: 'Does it have minor issues?', list: ['Partially plugged.', 'Minor or historic erosion at the outlet.'],
-        opts: [['Yes', 'r_cmrpr'], ['No, it looks good', 'r_default']] },
+        opts: [['Yes', 'r_cmrpr'], ['No, it looks good', 'r_unknown']] },
       r_na: { tone: 'blue', code: 'NA', text: 'Cross drains are not in a stream channel. Culvert status and hydrologic connectivity do not apply. Complete material, condition, size, percent open and the rest as normal.', refs: ['4.1'] },
-      r_noreach: { tone: 'blue', code: 'Undetermined', text: 'Leave the culvert status as Undetermined with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix.', bullets: ['Never record a crossing as removed unless you saw that it was.'], refs: ['6.2'] },
+      r_noreach: { tone: 'blue', code: 'Unknown', text: 'Leave the culvert status as Unknown with a comment saying why: no access, buried, could not locate. The crossing stays on the work matrix.', bullets: ['Never record a crossing as removed unless you saw that it was.', 'Undetermined is not used for this.'], refs: ['6.2'] },
       r_cirf: { tone: 'red', code: 'CIRF', text: 'Imminent risk of failure. A CIRF pipe must be replaced within 2 years.', bullets: ['Use the comments to say which condition you saw.'], refs: ['2.'] },
-      r_und: { tone: 'amber', code: 'Undetermined', text: 'Not fish passable, but not imminent risk. Undetermined pipes must be prioritized for improvement. The FRIA guidance sets no deadline.', refs: ['2.', '4.2'] },
+      r_und: { tone: 'amber', code: 'Undetermined', text: 'Meets every requirement other than flow and fish passage, and is not imminent risk. Undetermined pipes must be prioritized for improvement. The FRIA guidance sets no deadline.', refs: ['2.', '4.2'] },
       r_cmrpr: { tone: 'amber', code: 'CMRPR', text: 'Minimal risk to public resources: minor issues, but none of the imminent risk conditions.', refs: ['2.'] },
-      r_default: { tone: 'ok', code: 'Undetermined', text: 'The pipe looks good and the only open question is the 50-year flow. Undetermined is the default. The office runs the 50-year calculation in GIS and changes it to fully functioning (FFC-F or FFC-N) where the pipe passes.', bullets: ['Field crews do not make an FFC call.', 'Failing the 50-year flow alone does not make a pipe CIRF.'], refs: ['2.'] }
+      r_unknown: { tone: 'ok', code: 'Unknown', text: 'The pipe looks good and the only open question is the 50-year flow. Unknown is the default. The office runs the 50-year calculation and changes it to fully functioning (FFC-F or FFC-N) or Undetermined.', bullets: ['Field crews do not make an FFC call.', 'Failing the 50-year flow alone does not make a pipe CIRF.'], refs: ['2.'] }
     }
   },
   fpr: {
